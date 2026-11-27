@@ -1,0 +1,115 @@
+PROJETO 11 - TRANSPORTE (PILHAS) - DIAGRAMA DE CLASSES
+
++----------------------------------------+
+| Veiculo                                |
++----------------------------------------+
+| - numero: int                          |
+| - capacidade: int                      |
++----------------------------------------+
+| + Veiculo(int numero, int capacidade)  |
+| + ToString(): string                   |
+| + Equals(object obj): bool             |
+|    -> comparar pelo número da van      |
++----------------------------------------+
+
++------------------------------------------------+
+| Garagem                                        |
++------------------------------------------------+
+| - id: int                                      |
+| - nome: string                                 |
+| - vagas: Stack<Veiculo>                        |
++------------------------------------------------+
+| + Garagem(int id, string nome)                 |
+| + estacionar(Veiculo v): void                  |
+|    -> Push: o veículo entra de ré e fica       |
+|       na frente dos que já estavam             |
+| + sair(): Veiculo                              |
+|    -> Pop: sai o veículo do topo (o da frente) |
+|       ou null se a garagem estiver vazia       |
+| + vazia(): bool                                |
+| + qtdeVeiculos(): int                          |
+| + potencialTransporte(): int                   |
+|    -> soma das capacidades dos veículos        |
+| + listarVeiculos(): Veiculo[]                  |
+|    -> do veículo da frente (topo) ao do fundo  |
+| + esvaziar(): void                             |
+|    -> auxiliar, usado no início da jornada     |
+| + Equals(object obj): bool                     |
+|    -> comparar pelo id                         |
++------------------------------------------------+
+
++---------------------------------------------+
+| Viagem                                      |
++---------------------------------------------+
+| - origem: Garagem                           |
+| - destino: Garagem                          |
+| - veiculo: Veiculo                          |
+| - passageiros: int                          |
+| - dataHora: DateTime                        |
++---------------------------------------------+
+| + Viagem(Garagem origem, Garagem destino,   |
+|          Veiculo veiculo)                   |
+|    -> passageiros = capacidade do veículo   |
+|       (a van só sai com a lotação completa) |
+|       e dataHora = momento da saída         |
+| + ToString(): string                        |
++---------------------------------------------+
+
++---------------------------------------------+
+| ResumoVeiculo                               |
++---------------------------------------------+
+| - veiculo: Veiculo                          |
+| - qtdeViagens: int                          |
+| - passageiros: int                          |
++---------------------------------------------+
+| + ToString(): string                        |
++---------------------------------------------+
+
++--------------------------------------------------------+
+| Empresa                                                |
++--------------------------------------------------------+
+| - veiculos: List<Veiculo>                              |
+| - garagens: List<Garagem>                              |
+| - viagens: List<Viagem>                                |
+| - jornadaIniciada: bool                                |
++--------------------------------------------------------+
+| + Empresa()                                            |
+|    -> listas vazias e jornada encerrada (false)        |
+| + cadastrarVeiculo(int capacidade): bool               |
+|    -> só com a jornada encerrada; o número do          |
+|       veículo é sequencial (1, 2, 3...)                |
+| + cadastrarGaragem(string nome): bool                  |
+|    -> só com a jornada encerrada; id sequencial        |
+| + pesquisarGaragem(Garagem g): Garagem                 |
+| + iniciarJornada(): bool                               |
+|    -> esvazia as garagens e distribui os veículos      |
+|       alternadamente entre elas (veículo i vai para    |
+|       a garagem i mod nº de garagens); exige jornada   |
+|       encerrada, 2+ garagens e 1+ veículo              |
+| + encerrarJornada(): List<ResumoVeiculo>               |
+|    -> gera o resumo veículo a veículo (viagens e       |
+|       passageiros), limpa a lista de viagens e         |
+|       marca a jornada como encerrada                   |
+| + liberarViagem(Garagem origem,                        |
+|                 Garagem destino): bool                 |
+|    -> exige jornada iniciada, origem diferente do      |
+|       destino e garagem de origem não vazia. Faz       |
+|       origem.sair(), registra a Viagem e faz           |
+|       destino.estacionar(veículo)                      |
+| + viagensEntre(Garagem origem,                         |
+|                Garagem destino): List<Viagem>          |
+| + qtdeViagens(Garagem origem,                          |
+|                Garagem destino): int                   |
+| + passageirosTransportados(Garagem origem,             |
+|                Garagem destino): int                   |
++--------------------------------------------------------+
+
+RELACIONAMENTOS
+Empresa 1 <>----- 0..* Veiculo        (frota)
+Empresa 1 <>----- 0..* Garagem        (garagens)
+Empresa 1 <>----- 0..* Viagem         (viagens da jornada)
+Garagem 1 <>----- 0..* Veiculo        (vagas: Stack<Veiculo>, topo = saída)
+Viagem  *  -----> 1    Garagem        (origem)
+Viagem  *  -----> 1    Garagem        (destino)
+Viagem  *  -----> 1    Veiculo
+ResumoVeiculo * -> 1   Veiculo

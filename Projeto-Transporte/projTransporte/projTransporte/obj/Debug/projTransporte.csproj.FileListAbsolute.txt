@@ -1,0 +1,7 @@
+C:\Users\guilh\Downloads\Projeto-Transporte\projTransporte\projTransporte\bin\Debug\projTransporte.exe.config
+C:\Users\guilh\Downloads\Projeto-Transporte\projTransporte\projTransporte\bin\Debug\projTransporte.exe
+C:\Users\guilh\Downloads\Projeto-Transporte\projTransporte\projTransporte\bin\Debug\projTransporte.pdb
+C:\Users\guilh\Downloads\Projeto-Transporte\projTransporte\projTransporte\obj\Debug\projTransporte.csproj.AssemblyReference.cache
+C:\Users\guilh\Downloads\Projeto-Transporte\projTransporte\projTransporte\obj\Debug\projTransporte.csproj.CoreCompileInputs.cache
+C:\Users\guilh\Downloads\Projeto-Transporte\projTransporte\projTransporte\obj\Debug\projTransporte.exe
+C:\Users\guilh\Downloads\Projeto-Transporte\projTransporte\projTransporte\obj\Debug\projTransporte.pdb
